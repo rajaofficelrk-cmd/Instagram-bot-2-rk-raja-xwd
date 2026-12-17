@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.env
+*.db
+*.db-journal
+rk_raja_xwd.db
+processed.json
+ig_settings/
+images/_my_profile.jpg
