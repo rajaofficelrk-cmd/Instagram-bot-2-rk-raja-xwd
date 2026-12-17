@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>RK RAJA XWD — Login</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; height: 100vh; display: flex; align-items: center; justify-content: center;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: radial-gradient(circle at center, #1a0000 0%, #000 70%);
+    color: #fff;
+    overflow: hidden;
+  }
+  .card {
+    background: rgba(20,0,0,0.92);
+    border: 1.5px solid #ff0033;
+    border-radius: 16px;
+    padding: 44px 40px;
+    width: 360px;
+    box-shadow: 0 0 60px rgba(255,0,51,0.6), inset 0 0 25px rgba(255,0,51,0.15);
+    position: relative;
+    animation: glowPulse 3s infinite alternate;
+  }
+  @keyframes glowPulse {
+    from { box-shadow: 0 0 40px rgba(255,0,51,0.4), inset 0 0 20px rgba(255,0,51,0.1); }
+    to   { box-shadow: 0 0 80px rgba(255,0,51,0.8), inset 0 0 30px rgba(255,0,51,0.25); }
+  }
+  .logo {
+    font-size: 26px; font-weight: bold; text-align: center;
+    color: #ff0033;
+    text-shadow: 0 0 12px #ff0033, 0 0 24px #ff0033, 0 0 40px #ff0033;
+    margin-bottom: 6px;
+    letter-spacing: 3px;
+  }
+  .sub {
+    text-align: center; color: #888; font-size: 11px;
+    margin-bottom: 32px; letter-spacing: 4px;
+  }
+  input {
+    width: 100%; padding: 14px; margin: 8px 0;
+    background: #000; color: #ff5555;
+    border: 1.5px solid #550000; border-radius: 8px;
+    font-size: 15px; transition: 0.3s;
+  }
+  input:focus {
+    outline: none; border-color: #ff0033;
+    box-shadow: 0 0 12px #ff0033;
+  }
+  button {
+    width: 100%; padding: 14px; margin-top: 16px;
+    background: linear-gradient(135deg, #ff0033, #aa0022);
+    color: #fff; border: none; border-radius: 8px;
+    font-weight: bold; font-size: 15px; cursor: pointer;
+    letter-spacing: 2px;
+    transition: 0.3s;
+  }
+  button:hover {
+    box-shadow: 0 0 25px #ff0033;
+    transform: translateY(-2px);
+  }
+  .error {
+    color: #ff0033; text-align: center; margin-top: 14px; font-size: 13px;
+    animation: shake 0.4s;
+  }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+  .hint { color: #444; text-align: center; font-size: 11px; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">👑 RK RAJA XWD</div>
+  <div class="sub">INSTAGRAM BOT ADMIN</div>
+  <form method="POST">
+    <input type="password" name="password" placeholder="Admin Password" autofocus required>
+    <button type="submit">⚡ LOGIN</button>
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  </form>
+  <div class="hint">🔒 Secure Admin Access</div>
+</div>
+</body>
+</html>
