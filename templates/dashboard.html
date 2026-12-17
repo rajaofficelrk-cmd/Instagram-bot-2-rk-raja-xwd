@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>RK RAJA XWD — Dashboard</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #000; color: #eee;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+  }
+  .header {
+    background: linear-gradient(90deg, #1a0000, #330000, #1a0000);
+    border-bottom: 2px solid #ff0033;
+    padding: 16px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 0 40px rgba(255,0,51,0.5);
+  }
+  .header h1 {
+    margin: 0; color: #ff0033; font-size: 22px; letter-spacing: 2px;
+    text-shadow: 0 0 10px #ff0033;
+  }
+  .header .user { color: #ff5555; font-size: 13px; }
+  .header a { color: #ff0033; text-decoration: none; margin-left: 16px; font-size: 13px; }
+  .header a:hover { text-shadow: 0 0 8px #ff0033; }
+  .container { padding: 20px; max-width: 1200px; margin: 0 auto; }
+  .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px; margin-bottom: 20px;
+  }
+  .stat {
+    background: #0a0a0a; border: 1px solid #330000;
+    border-radius: 10px; padding: 16px; text-align: center;
+    transition: 0.3s;
+  }
+  .stat:hover { border-color: #ff0033; box-shadow: 0 0 20px rgba(255,0,51,0.5); transform: translateY(-2px); }
+  .stat .num { font-size: 26px; font-weight: bold; color: #ff0033; text-shadow: 0 0 8px #ff0033; }
+  .stat .label { font-size: 11px; color: #888; margin-top: 6px; letter-spacing: 1.5px; }
+  .panel {
+    background: #0a0a0a; border: 1px solid #330000;
+    border-radius: 10px; padding: 20px; margin-bottom: 20px;
+  }
+  .panel h2 {
+    margin-top: 0; color: #ff0033; font-size: 16px; letter-spacing: 1.5px;
+    border-bottom: 1px solid #330000; padding-bottom: 10px;
+    text-shadow: 0 0 5px #ff0033;
+  }
+  textarea, input, select {
+    width: 100%; padding: 10px; margin: 6px 0;
+    background: #000; color: #ff8888;
+    border: 1px solid #550000; border-radius: 6px;
+    font-family: inherit; font-size: 13px;
+  }
+  textarea { height: 90px; resize: vertical; }
+  input:focus, textarea:focus, select:focus {
+    outline: none; border-color: #ff0033;
+    box-shadow: 0 0 10px rgba(255,0,51,0.5);
+  }
+  button {
+    padding: 10px 20px; margin: 6px 6px 6px 0;
+    background: linear-gradient(135deg, #ff0033, #aa0022);
+    color: #fff; border: none; border-radius: 6px;
+    font-weight: bold; cursor: pointer;
+    transition: 0.2s; font-size: 13px;
+  }
+  button:hover { box-shadow: 0 0 15px #ff0033; transform: translateY(-1px); }
+  button.secondary { background: #333; }
+  button.secondary:hover { box-shadow: 0 0 12px #666; }
+  button.danger { background: #550000; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .row > * { flex: 1; min-width: 140px; }
+  #logs {
+    background: #000; padding: 14px; height: 320px; overflow-y: auto;
+    font-family: 'Courier New', monospace; font-size: 12px;
+    color: #ff6666; border: 1px solid #330000; border-radius: 6px;
+    white-space: pre-wrap; line-height: 1.6;
+  }
+  #logs::-webkit-scrollbar { width: 8px; }
+  #logs::-webkit-scrollbar-track { background: #0a0a0a; }
+  #logs::-webkit-scrollbar-thumb { background: #ff0033; border-radius: 4px; }
+  .status-badge {
+    display: inline-block; padding: 5px 14px; border-radius: 14px;
+    font-size: 11px; font-weight: bold; letter-spacing: 1px;
+  }
+  .running {
+    background: #003300; color: #00ff88; border: 1px solid #00ff88;
+    box-shadow: 0 0 10px rgba(0,255,136,0.5);
+  }
+  .stopped {
+    background: #330000; color: #ff5555; border: 1px solid #ff5555;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 8px; text-align: left; border-bottom: 1px solid #220000; }
+  th { color: #ff0033; font-size: 11px; letter-spacing: 1px; }
+  tr:hover td { background: #110000; }
+  .vip { color: #ffcc00; font-weight: bold; }
+  .banned { color: #ff0033; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>👑 RK RAJA XWD <span style="font-size:11px;color:#888;">INSTAGRAM BOT</span></h1>
+  <div class="user">
+    <span id="botUsername">—</span>
+    <a href="/logout">LOGOUT</a>
+  </div>
+</div>
+
+<div class="container">
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat"><div class="num" id="s_users">0</div><div class="label">USERS</div></div>
+    <div class="stat"><div class="num" id="s_vip">0</div><div class="label">VIP</div></div>
+    <div class="stat"><div class="num" id="s_banned">0</div><div class="label">BANNED</div></div>
+    <div class="stat"><div class="num" id="s_new">0</div><div class="label">NEW TODAY</div></div>
+    <div class="stat"><div class="num" id="s_active">0</div><div class="label">ACTIVE TODAY</div></div>
+    <div class="stat"><div class="num" id="s_sent">0</div><div class="label">REPLIES SENT</div></div>
+    <div class="stat"><div class="num" id="s_failed">0</div><div class="label">FAILED</div></div>
+  </div>
+
+  <!-- Bot Control -->
+  <div class="panel">
+    <h2>🤖 BOT CONTROL</h2>
+    <div style="margin-bottom:14px;">
+      Status: <span id="botStatus" class="status-badge stopped">STOPPED</span>
+    </div>
+    <label style="font-size:12px;color:#888;">Instagram Cookies</label>
+    <textarea id="cookies" placeholder="sessionid=AAA...; ds_user_id=123...; csrftoken=XYZ..."></textarea>
+    <div class="row">
+      <button onclick="startBot()">🚀 START BOT</button>
+      <button onclick="stopBot()" class="danger">🛑 STOP BOT</button>
+    </div>
+  </div>
+
+  <!-- Media Upload -->
+  <div class="panel">
+    <h2>📤 MEDIA UPLOAD</h2>
+    <div class="row">
+      <select id="mediaType">
+        <option value="image">Images (pics/memes)</option>
+        <option value="song">Songs (.m4a voice notes)</option>
+      </select>
+      <input type="file" id="mediaFiles" multiple>
+      <button onclick="uploadMedia()">UPLOAD</button>
+    </div>
+    <p style="color:#888;font-size:12px;">Songs .m4a format mein hon. Images optional.</p>
+  </div>
+
+  <!-- Admin Panel -->
+  <div class="panel">
+    <h2>👑 ADMIN PANEL</h2>
+
+    <label style="font-size:12px;color:#888;">Ban / Unban</label>
+    <div class="row">
+      <input id="banUid" placeholder="IG UID (numeric)">
+      <button onclick="banUser()" class="danger">🚫 BAN</button>
+      <button onclick="unbanUser()" class="secondary">✅ UNBAN</button>
+    </div>
+
+    <label style="font-size:12px;color:#888;">Add VIP</label>
+    <div class="row">
+      <input id="vipUid" placeholder="IG UID">
+      <input id="vipDays" type="number" value="30" placeholder="Days">
+      <button onclick="addVip()">👑 ADD VIP</button>
+    </div>
+
+    <label style="font-size:12px;color:#888;">VIP Redeem Code</label>
+    <div class="row">
+      <input id="codeInput" placeholder="Code (e.g. RKRAJA2026)">
+      <input id="codeDays" type="number" value="30" placeholder="Days">
+      <button onclick="createCode()">🎟️ CREATE CODE</button>
+      <button onclick="loadCodes()" class="secondary">📋 VIEW</button>
+    </div>
+    <div id="codesBox" style="margin-top:10px;font-size:12px;color:#ff8888;"></div>
+
+    <div class="row" style="margin-top:10px;">
+      <button onclick="toggleMaint()" class="secondary">🔧 TOGGLE MAINTENANCE</button>
+      <button onclick="loadLogs()" class="secondary">📜 REFRESH LOGS</button>
+    </div>
+  </div>
+
+  <!-- Users Table -->
+  <div class="panel">
+    <h2>👥 RECENT USERS</h2>
+    <div style="max-height:340px;overflow-y:auto;">
+      <table>
+        <thead>
+          <tr><th>UID</th><th>Username</th><th>Name</th><th>Status</th><th>AI</th><th>Last Seen</th></tr>
+        </thead>
+        <tbody id="usersBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Admin Logs -->
+  <div class="panel">
+    <h2>📜 ADMIN LOGS</h2>
+    <div id="adminLogs" style="font-size:12px;color:#ff8888;max-height:220px;overflow-y:auto;line-height:1.7;"></div>
+  </div>
+
+  <!-- Live Logs -->
+  <div class="panel">
+    <h2>📡 LIVE LOGS</h2>
+    <div id="logs"></div>
+  </div>
+</div>
+
+<script>
+async function api(path, opts = {}) {
+  const r = await fetch(path, opts);
+  return r.json();
+}
+
+async function refreshStatus() {
+  try {
+    const s = await api("/api/status");
+    document.getElementById("s_users").textContent = s.stats.users;
+    document.getElementById("s_vip").textContent = s.stats.vip;
+    document.getElementById("s_banned").textContent = s.stats.banned;
+    document.getElementById("s_new").textContent = s.stats.new_today;
+    document.getElementById("s_active").textContent = s.stats.active_today;
+    document.getElementById("s_sent").textContent = s.total_sent;
+    document.getElementById("s_failed").textContent = s.total_failed;
+
+    const bs = document.getElementById("botStatus");
+    if (s.is_running) {
+      bs.textContent = "RUNNING";
+      bs.className = "status-badge running";
+    } else {
+      bs.textContent = "STOPPED";
+      bs.className = "status-badge stopped";
+    }
+    document.getElementById("botUsername").textContent =
+      s.bot_username ? "@" + s.bot_username : "—";
+
+    const logs = document.getElementById("logs");
+    logs.innerText = s.logs.join("\n");
+    logs.scrollTop = logs.scrollHeight;
+  } catch (e) { console.error(e); }
+}
+
+async function startBot() {
+  const cookies = document.getElementById("cookies").value;
+  if (!cookies.trim()) { alert("Cookies daalo!"); return; }
+  const r = await api("/api/start", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({cookies}),
+  });
+  alert(r.status === "error" ? "Error: " + r.message : "✅ Bot started!");
+  refreshStatus();
+}
+
+async function stopBot() {
+  await api("/api/stop", {method: "POST"});
+  refreshStatus();
+}
+
+async function uploadMedia() {
+  const type = document.getElementById("mediaType").value;
+  const files = document.getElementById("mediaFiles").files;
+  if (!files.length) { alert("Files select karo"); return; }
+  const fd = new FormData();
+  fd.append("type", type);
+  for (const f of files) fd.append("files", f);
+  const r = await api("/api/upload", {method: "POST", body: fd});
+  alert("✅ Uploaded: " + (r.saved ? r.saved.length : 0));
+}
+
+async function banUser() {
+  const uid = document.getElementById("banUid").value.trim();
+  if (!uid) return;
+  await api("/api/admin/ban", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({uid}),
+  });
+  alert("🚫 Banned " + uid);
+  refreshUsers();
+}
+
+async function unbanUser() {
+  const uid = document.getElementById("banUid").value.trim();
+  if (!uid) return;
+  await api("/api/admin/unban", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({uid}),
+  });
+  alert("✅ Unbanned " + uid);
+  refreshUsers();
+}
+
+async function addVip() {
+  const uid = document.getElementById("vipUid").value.trim();
+  const days = parseInt(document.getElementById("vipDays").value) || 30;
+  if (!uid) return;
+  await api("/api/admin/addvip", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({uid, days}),
+  });
+  alert(`👑 VIP activated: ${uid} — ${days} days`);
+  refreshUsers();
+}
+
+async function createCode() {
+  const code = document.getElementById("codeInput").value.trim();
+  const days = parseInt(document.getElementById("codeDays").value) || 30;
+  if (!code) return;
+  await api("/api/admin/createcode", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({code, days}),
+  });
+  alert(`🎟️ Code "${code}" created for ${days} days`);
+  loadCodes();
+}
+
+async function loadCodes() {
+  const r = await api("/api/admin/codes");
+  const box = document.getElementById("codesBox");
+  if (!r.codes || !r.codes.length) {
+    box.innerHTML = "<em>No codes yet</em>";
+    return;
+  }
+  box.innerHTML = r.codes.map(c =>
+    `<div>🎟️ <b>${c.code}</b> — ${c.days}d — ${c.used ? '❌ USED' : '✅ AVAILABLE'}</div>`
+  ).join("");
+}
+
+async function toggleMaint() {
+  const s = await api("/api/status");
+  const conf = confirm("Toggle maintenance mode?");
+  if (!conf) return;
+  await api("/api/admin/maintenance", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({on: !s.stats.maintenance}),
+  });
+  refreshStatus();
+}
+
+async function refreshUsers() {
+  try {
+    const r = await api("/api/users");
+    const tbody = document.getElementById("usersBody");
+    tbody.innerHTML = "";
+    for (const u of r.users) {
+      const tr = document.createElement("tr");
+      const statusBadge = u.is_banned
+        ? '<span class="banned">BANNED</span>'
+        : (u.is_vip ? '<span class="vip">👑 VIP</span>' : 'User');
+      tr.innerHTML = `
+        <td>${u.ig_uid}</td>
+        <td>@${u.username || '—'}</td>
+        <td>${u.full_name || '—'}</td>
+        <td>${statusBadge}</td>
+        <td>${u.ai_used_today}</td>
+        <td>${u.last_seen || '—'}</td>
+      `;
+      tbody.appendChild(tr);
+    }
+  } catch (e) { console.error(e); }
+}
+
+async function loadLogs() {
+  const r = await api("/api/admin/logs");
+  const box = document.getElementById("adminLogs");
+  box.innerHTML = r.logs.map(l =>
+    `<div>• ${l.created_at} | <b>${l.action}</b> | ${l.target} (by ${l.admin_uid})</div>`
+  ).join("");
+}
+
+setInterval(refreshStatus, 2500);
+setInterval(refreshUsers, 5000);
+setInterval(loadLogs, 8000);
+
+refreshStatus();
+refreshUsers();
+loadLogs();
+loadCodes();
+</script>
+</body>
+    </html>
